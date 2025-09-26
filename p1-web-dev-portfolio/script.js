@@ -1,10 +1,3 @@
-// let btn = document.getElementById("downloadBtn");
-// btn.addEventListener("click", function() {
-//     window.location.href = "resume/resume.pdf";
-// });
-
-//const formInpts = document.querySelectorAll(".floating-contact-form .form-container .form-input");
-
 try {
 document.getElementById("downloadBtn").addEventListener("click", function () {
   const link = document.createElement("a");
