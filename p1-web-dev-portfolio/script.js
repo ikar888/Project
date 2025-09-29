@@ -9,20 +9,17 @@ document.getElementById("downloadBtn").addEventListener("click", function () {
 });
 }catch {}
 
-const contactIcon = document.querySelector(".floating-contact-form .contact-icon");
-const formContainer = document.querySelector(".floating-contact-form .form-container");
-
-contactIcon.addEventListener("click", () => {
-  formContainer.classList.toggle("active");
+document.querySelector(".floating-contact-form .contact-icon").addEventListener("click", () => {
+  document.querySelector(".floating-contact-form .form-container").classList.toggle("active");
 });
 
-document.addEventListener("DOMContentLoaded", function () {
-  const contactLink = document.getElementById("contact-link");
-  contactLink.addEventListener("click", function (event) {
-    event.preventDefault();
-    contactIcon.click();
-  });
+
+document.getElementById("contact-link").addEventListener("click", function (event) {
+  event.preventDefault();
+  document.querySelector(".floating-contact-form .contact-icon").click();
 });
+
+
 
 document.getElementById("sendBtn").addEventListener('click', function (e) {
   const recipient = "ikar.888@gmail.com";

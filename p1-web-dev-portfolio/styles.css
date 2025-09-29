@@ -64,11 +64,11 @@ body {
 .container-profile-pic img {
   position: relative;
   bottom: 400%; 
+  width: 20%;
+  height: 400%;
   margin-bottom: -20%;
   margin-left: 10%;
   border-radius: 8%;
-  width: 20%;
-  height: 400%;
   object-fit: cover;
 }
 
@@ -185,6 +185,7 @@ body {
 }
 
 .skills img {
+  margin-top: 3vh;
   width: 40px;
 }
 
@@ -209,9 +210,10 @@ body {
 
 .project,
 .skills {
-  display: inline-block;
-  margin: 20px;
-  width: 150px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 3vh;
 }
 
 #project {
@@ -219,6 +221,7 @@ body {
 }
 
 .project-icon {
+  margin-top: 3vh;
   width: 200px;
   height: 200px;
 }
@@ -229,10 +232,10 @@ body {
 }
 
 figcaption {
-  margin-bottom: 20%;
   font-size: 100%;
   color: #444;
   text-align: center;
+  margin-bottom: 1%;
 }
 
 .contact-form {
@@ -274,14 +277,13 @@ figcaption {
 }
 
 .form-container.active {
-  transform: rotateZ(0deg);
   opacity: 1;
   pointer-events: auto;
 }
 
-.floating-contact-form * {
+/* .floating-contact-form * {
   box-sizing: border-box;
-}
+} */
 
 .floating-contact-form h3 {
   font-size: 30px;
@@ -341,14 +343,10 @@ figcaption {
     font-size: 12px;
   }
 
-  .floating-contact-form 
-  .contact-form
   .form-container {
   width: 90%;
   right: 5%;
-  bottom: 100px;
-  padding: 20px;
-  border-radius: 16px;
+  padding: 5%;
   }
 
   .floating-contact-form h3 {
@@ -365,5 +363,34 @@ figcaption {
 
   .contact-icon2 {
   width: 9vw;
+}
+}
+
+@media (max-width: 768px) and (orientation: landscape) {
+
+  .contact-icon2 {
+  width: 30px;
+  height: 30px;
+}
+
+.floating-contact-form,
+.contact-icon {
+  bottom: 1px;
+  right: 5px;
+  cursor: pointer;
+}
+
+.form-container {
+  bottom: 1%;
+  right: 50px;
+  padding: 5% 3%;
+}
+  .form-container {
+  width: 40%;
+  height: 100%;
+  }
+
+.floating-contact-form label {
+  font-size: 2vw;
 }
 }
