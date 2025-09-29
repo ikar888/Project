@@ -13,13 +13,10 @@ document.querySelector(".floating-contact-form .contact-icon").addEventListener(
   document.querySelector(".floating-contact-form .form-container").classList.toggle("active");
 });
 
-
 document.getElementById("contact-link").addEventListener("click", function (event) {
   event.preventDefault();
   document.querySelector(".floating-contact-form .contact-icon").click();
 });
-
-
 
 document.getElementById("sendBtn").addEventListener('click', function (e) {
   const recipient = "ikar.888@gmail.com";
