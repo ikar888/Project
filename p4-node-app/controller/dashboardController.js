@@ -2,7 +2,6 @@ import Recipe from '../models/recipeSchema.js';
 
 const viewAllRecipe = async (req, res, next) => {
   try {
-    // const savedRecipes = await Recipe.find({userID: req.payload.id});
     const savedRecipes = await Recipe.find({userID: req.payload.id}).populate('userID','username');
     const resObj = {
       data: savedRecipes
