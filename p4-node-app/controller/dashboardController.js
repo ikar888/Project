@@ -51,14 +51,6 @@ const editRecipeById = async (req, res, next) => {
   try {
     const {id} = req.params;
     const updateRecipe = req.body;
-    // const recipe = await Recipe.findById(id);
-
-    // if(recipe.userID.toString() !== req.payload.id.toString()) {
-    //   return res.status(400).json({
-    //     status: 'Error',
-    //     message: 'Unauthorized user!'
-    //   });
-    // }
 
     const editedRecipe = await Recipe.findByIdAndUpdate(id, updateRecipe, {new: true});
     if(!editedRecipe) {
@@ -83,13 +75,6 @@ const editRecipeById = async (req, res, next) => {
 const deleteRecipeById = async (req, res, next) => {
   try {
     const {id} = req.params;
-    // const recipe = await Recipe.findById(id);
-    //   if(recipe.userID.toString() !== req.payload.id.toString()) {
-    //     return res.status(400).json({
-    //       status: 'Error',
-    //       message: 'Unauthorized user!'
-    //     });
-    //   }
 
       const deletedRecipe = await Recipe.findByIdAndDelete(id);
       
