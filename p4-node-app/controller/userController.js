@@ -68,10 +68,11 @@ const userLogin = async (req, res, next) => {
 
     const userObj = {id: user._id};
     generateTokenAndSetCookie(userObj, res);
-
+    
     const resObj = {
       status: 'Success!',
-      message: 'Login successful!'
+      message: 'Login successful!',
+      user: user.username
     };
 
     res.status(200).json(resObj);
@@ -97,8 +98,21 @@ const userLogout = async (req, res, next) => {
   }
 };
 
+const profile = async (req, res, next) => {
+  try {
+    const user = await User.findById(req.payload.id).select("-password");
+    if (!user) return res.status(404).json({ message: "User not found" });
+
+    const resObj = { data: { user } };
+    res.status(200).json(resObj);
+  } catch (error) {
+    next(error);
+  }
+};
+
 export {
   createUser,
   userLogin,
-  userLogout
+  userLogout,
+  profile
 };

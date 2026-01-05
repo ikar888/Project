@@ -8,6 +8,7 @@ import auth from './middleware/auth.js';
 import cors from 'cors';
 import helmet from 'helmet';
 import 'dotenv/config';
+import cookieParser from 'cookie-parser'
 
 const port = process.env.PORT;
 const app = express();
@@ -15,9 +16,13 @@ const app = express();
 connectDB();
 
 app.use(helmet());
-app.use(cors());
+app.use(cors( {
+  origin: 'http://localhost:5173', 
+  credentials: true
+}));
 app.use(morgan('dev'));
 app.use(express.json());
+app.use(cookieParser());
 
 app.get('/', (req,res) => {
   res.send('Ⓑⓨⓣⓔⓢ & Ⓑⓘⓣⓔⓢ one byte and one bite at a time.');
