@@ -29,7 +29,9 @@ document.getElementById("sendBtn").addEventListener('click', function (e) {
   const encodedBody = encodeURIComponent(body);
 
   const mailtoLink = `mailto:${recipient}?subject=${encodedSubject}&body=${encodedBody}`;
-
+  document.getElementById('name').value="";
+  document.getElementById('message').value="";
+  document.querySelector(".floating-contact-form .contact-icon").click();
   window.location.href = mailtoLink;
 });
 
