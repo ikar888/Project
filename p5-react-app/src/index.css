@@ -1,0 +1,8 @@
+@import "tailwindcss";
+
+body {
+  font-family: 'Poppins', sans-serif;
+  color: #000000;
+  letter-spacing: 0.5px;
+  background: linear-gradient(to right, #00000056, hsl(172, 96%, 19%));
+}
